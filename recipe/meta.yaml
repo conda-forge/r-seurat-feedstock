@@ -40,7 +40,6 @@ requirements:
     - r-irlba                    # [build_platform != target_platform]
     - r-jsonlite                 # [build_platform != target_platform]
     - r-kernsmooth               # [build_platform != target_platform]
-    - r-leidenbase               # [build_platform != target_platform]
     - r-lifecycle                # [build_platform != target_platform]
     - r-lmtest                   # [build_platform != target_platform]
     - r-mass                     # [build_platform != target_platform]
@@ -102,7 +101,6 @@ requirements:
     - r-irlba
     - r-jsonlite
     - r-kernsmooth
-    - r-leidenbase
     - r-lifecycle
     - r-lmtest
     - r-mass
@@ -153,7 +151,6 @@ requirements:
     - r-irlba
     - r-jsonlite
     - r-kernsmooth
-    - r-leidenbase
     - r-lifecycle
     - r-lmtest
     - r-mass
@@ -191,6 +188,7 @@ test:
     # optional test requirements
     - r-ape
     - r-hdf5r  # [not (ppc64le or aarch64)]
+    - r-leidenbase  # [not ppc64le]
     - r-sf  # [not ppc64le]
   source_files:
     - tests/
