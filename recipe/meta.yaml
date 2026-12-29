@@ -169,9 +169,7 @@ requirements:
     - r-rcolorbrewer
     - r-rcpp >=1.0.7
     - r-rcppannoy >=0.0.18
-    - r-rcppeigen
     - r-rcpphnsw
-    - r-rcppprogress
     - r-reticulate
     - r-rlang
     - r-rocr
@@ -192,7 +190,7 @@ test:
     - r-testthat
     # optional test requirements
     - r-ape
-    - r-hdf5r
+    - r-hdf5r  # [not (ppc64le or aarch64)]
     - r-sf  # [not ppc64le]
   source_files:
     - tests/
