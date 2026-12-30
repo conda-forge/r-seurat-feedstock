@@ -5,39 +5,46 @@
 jobs:
 - job: win
   pool:
-    vmImage: windows-2022
+    vmImage: $(vm_image)
   strategy:
     matrix:
-      win_64_r_base4.4:
-        CONFIG: win_64_r_base4.4
-        UPLOAD_PACKAGES: 'True'
-        build_workspace_dir: D:\\bld\\
-        free_disk_space: skip
-        pagefile_size: 0
-        resize_partitions: false
-        store_build_artifacts: false
-        tools_install_dir: D:\Miniforge
       win_64_r_base4.5:
         CONFIG: win_64_r_base4.5
         UPLOAD_PACKAGES: 'True'
+        CF_BUILD_PLATFORM: win-64
         build_workspace_dir: D:\\bld\\
         free_disk_space: skip
         pagefile_size: 0
         resize_partitions: false
         store_build_artifacts: false
         tools_install_dir: D:\Miniforge
+        vm_image: windows-2022
+      win_64_r_base4.6:
+        CONFIG: win_64_r_base4.6
+        UPLOAD_PACKAGES: 'True'
+        CF_BUILD_PLATFORM: win-64
+        build_workspace_dir: D:\\bld\\
+        free_disk_space: skip
+        pagefile_size: 0
+        resize_partitions: false
+        store_build_artifacts: false
+        tools_install_dir: D:\Miniforge
+        vm_image: windows-2022
   timeoutInMinutes: 360
   variables:
-    UPLOAD_TEMP: D:\\tmp
+  - name: UPLOAD_TEMP
+    value: D:\\tmp
+  - group: anaconda-org
 
   steps:
     - script: |
         call ".scripts\run_win_build.bat"
       displayName: Run Windows build
       env:
+        CF_BUILD_PLATFORM: $(CF_BUILD_PLATFORM)
         CI: azure
-        CONFIG: $(CONFIG)
         CONDA_BLD_PATH: $(build_workspace_dir)
+        CONFIG: $(CONFIG)
         MINIFORGE_HOME: $(tools_install_dir)
         PYTHONUNBUFFERED: 1
         UPLOAD_PACKAGES: $(UPLOAD_PACKAGES)

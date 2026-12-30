@@ -3,7 +3,7 @@
 
 package:
   name: r-seurat
-  version: {{ version|replace("-", "_") }}
+  version: '{{ version|replace("-", "_") }}'
 
 source:
   url:
@@ -12,7 +12,7 @@ source:
   sha256: 9614ef02d3e1010c40be5916a309103a76c4221a667cbc4b312e5126459a5821
 
 build:
-  number: 0
+  number: 1
   rpaths:
     - lib/R/lib/
     - lib/
@@ -40,7 +40,6 @@ requirements:
     - r-irlba                    # [build_platform != target_platform]
     - r-jsonlite                 # [build_platform != target_platform]
     - r-kernsmooth               # [build_platform != target_platform]
-    - r-leidenbase               # [build_platform != target_platform]
     - r-lifecycle                # [build_platform != target_platform]
     - r-lmtest                   # [build_platform != target_platform]
     - r-mass                     # [build_platform != target_platform]
@@ -102,7 +101,6 @@ requirements:
     - r-irlba
     - r-jsonlite
     - r-kernsmooth
-    - r-leidenbase
     - r-lifecycle
     - r-lmtest
     - r-mass
@@ -153,7 +151,6 @@ requirements:
     - r-irlba
     - r-jsonlite
     - r-kernsmooth
-    - r-leidenbase
     - r-lifecycle
     - r-lmtest
     - r-mass
@@ -169,9 +166,7 @@ requirements:
     - r-rcolorbrewer
     - r-rcpp >=1.0.7
     - r-rcppannoy >=0.0.18
-    - r-rcppeigen
     - r-rcpphnsw
-    - r-rcppprogress
     - r-reticulate
     - r-rlang
     - r-rocr
@@ -192,7 +187,8 @@ test:
     - r-testthat
     # optional test requirements
     - r-ape
-    - r-hdf5r
+    - r-hdf5r  # [not (ppc64le or aarch64)]
+    - r-leidenbase  # [not ppc64le]
     - r-sf  # [not ppc64le]
   source_files:
     - tests/
