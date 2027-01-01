@@ -49,6 +49,7 @@ requirements:
     - r-patchwork                # [build_platform != target_platform]
     - r-pbapply                  # [build_platform != target_platform]
     - r-plotly                   # [build_platform != target_platform]
+    - r-pls                      # [build_platform != target_platform]
     - r-png                      # [build_platform != target_platform]
     - r-progressr                # [build_platform != target_platform]
     - r-rann                     # [build_platform != target_platform]
@@ -58,6 +59,7 @@ requirements:
     - r-rcppeigen                # [build_platform != target_platform]
     - r-rcpphnsw                 # [build_platform != target_platform]
     - r-rcppprogress             # [build_platform != target_platform]
+    - r-rcppthread               # [build_platform != target_platform]
     - r-reticulate               # [build_platform != target_platform]
     - r-rlang                    # [build_platform != target_platform]
     - r-rocr                     # [build_platform != target_platform]
@@ -110,6 +112,7 @@ requirements:
     - r-patchwork
     - r-pbapply
     - r-plotly >=4.9.0
+    - r-pls
     - r-png
     - r-progressr
     - r-rann
@@ -119,6 +122,7 @@ requirements:
     - r-rcppeigen
     - r-rcpphnsw
     - r-rcppprogress
+    - r-rcppthread
     - r-reticulate
     - r-rlang
     - r-rocr
@@ -160,6 +164,7 @@ requirements:
     - r-patchwork
     - r-pbapply
     - r-plotly >=4.9.0
+    - r-pls
     - r-png
     - r-progressr
     - r-rann
